@@ -1,0 +1,31 @@
+# Nav2 导航评测
+
+[English](README.md) · [原始事件](examples/synthetic.jsonl) · [测试](tests/test_nav_bench.py)
+
+七次手写的导航尝试中，A 和 G 成功，用时分别为 12 秒、15 秒。其余五次分别是执行中止、目标被拒、取消、超时和缺少结果。**成功率按全部七次计算，成功任务的耗时中位数为 13.5 秒。** 这些数字只用于检查评测逻辑，尚未开展仿真驾驶或实车试验。
+
+![左侧比较相同任务的两条采样轨迹，右侧列出七次尝试](examples/synthetic.svg)
+
+## 本地复现
+
+在仓库根目录使用 Python 3.10 以上版本，无需安装 ROS。Windows 下可用 `python` 替换 `python3`。
+
+```bash
+python3 nav_bench.py examples/synthetic.jsonl --svg report.svg
+python3 -m unittest discover -s tests -v
+```
+
+终端输出 JSON，图表要使用新文件名。正常生成报告时退出码为 0。加上 `--require-success` 后，只要有一次未成功就返回 1。输入或输出错误返回 2。
+
+## 准备自己的记录
+
+每行写一个 JSON 对象，保留原始顺序。每次尝试使用唯一的 `run_id` 与 `goal_id` 组合。各次尝试可交错写入。同一次尝试的 `t_ns` 使用同一时钟，单位为纳秒，时间不能倒退。
+
+1. 用 `goal` 记录地图编号、坐标系、实测起点和目标坐标。平面位置使用米。
+2. 服务器接受目标后写 `accepted`。如果目标直接被拒，写 `result`，状态为 `rejected`。
+3. 用 `pose` 记录同一坐标系的反馈位置。收到最终结果后写 `result`，状态可以是 `succeeded`、`aborted` 或 `canceled`。仅在客户端明确判定超时时写 `timed_out`。
+4. 有实测终点才在结果中加入 `frame` 与 `position`。缺少结果、时间倒退、坐标系混用或状态冲突均归入 `incomplete`。可用 `source_lines` 找回原始行。
+
+图上的路径长度累加相邻观测点间的直线距离，稀疏采样可能漏掉转弯。星号表示路径只算到最后一次反馈。E 的终点误差留空，F 只记录了出发请求。成功任务汇总按指标单列有效样本数、耗时或距离的中位数及第 95 百分位，路径汇总要求有实测终点。
+
+接入 ROS 2 Humble 时，可在现有客户端中使用[消息转换器](nav2_events.py)。每个目标绑定一个 UUID，按[回调示例](README.md#connect-an-existing-ros-2-humble-client)记录事件。转换器不发送导航命令，记下超时也不会取消正在执行的目标。

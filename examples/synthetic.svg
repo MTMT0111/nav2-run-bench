@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="604" viewBox="0 0 1200 604" font-family="Arial, sans-serif">
+<title>Navigation outcomes and sampled positions by run and goal</title>
+<rect width="1200" height="100%" fill="#f4f8fa"/>
+<rect x="20" y="20" width="564" height="564" rx="16" fill="#12334a"/>
+<text x="48" y="64" font-size="16" fill="#78e6ce" font-weight="700" text-anchor="start">SAMPLED POSITIONS   /   METRES</text>
+<text x="48" y="102" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">synthetic-yard   ·   map</text>
+<text x="109.00" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">0</text>
+<path d="M109.00 129V445" stroke="#32546a"/>
+<text x="179.33" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">1</text>
+<path d="M179.33 129V445" stroke="#32546a"/>
+<text x="249.67" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">2</text>
+<path d="M249.67 129V445" stroke="#32546a"/>
+<text x="320.00" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">3</text>
+<path d="M320.00 129V445" stroke="#32546a"/>
+<text x="390.33" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">4</text>
+<path d="M390.33 129V445" stroke="#32546a"/>
+<text x="460.67" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">5</text>
+<path d="M460.67 129V445" stroke="#32546a"/>
+<text x="531.00" y="469" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="middle">6</text>
+<path d="M531.00 129V445" stroke="#32546a"/>
+<text x="73" y="411.57" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="end">0</text>
+<path d="M86 406.57H554" stroke="#32546a"/>
+<text x="73" y="341.23" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="end">1</text>
+<path d="M86 336.23H554" stroke="#32546a"/>
+<text x="73" y="270.90" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="end">2</text>
+<path d="M86 265.90H554" stroke="#32546a"/>
+<text x="73" y="200.57" font-size="15" fill="#bcd4e0" font-weight="400" text-anchor="end">3</text>
+<path d="M86 195.57H554" stroke="#32546a"/>
+<polyline points="109.00,406.57 140.65,324.98 170.19,232.14 238.41,190.64 356.57,167.43 457.85,184.31 528.19,197.68" fill="none" stroke="#61e1c2" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="140.65" cy="324.98" r="4" fill="#12334a" stroke="#61e1c2" stroke-width="2.5"/>
+<circle cx="170.19" cy="232.14" r="4" fill="#12334a" stroke="#61e1c2" stroke-width="2.5"/>
+<circle cx="238.41" cy="190.64" r="4" fill="#12334a" stroke="#61e1c2" stroke-width="2.5"/>
+<circle cx="356.57" cy="167.43" r="4" fill="#12334a" stroke="#61e1c2" stroke-width="2.5"/>
+<circle cx="457.85" cy="184.31" r="4" fill="#12334a" stroke="#61e1c2" stroke-width="2.5"/>
+<circle cx="528.19" cy="197.68" r="7" fill="#61e1c2" stroke="#61e1c2" stroke-width="2.5"/>
+<text x="48" y="522" font-size="21" fill="#61e1c2" font-weight="700" text-anchor="start">A / dock</text>
+<text x="48" y="553" font-size="18" fill="#ffffff" font-weight="400" text-anchor="start">succeeded</text>
+<polyline points="109.00,406.57 189.88,378.43 264.44,374.92 328.44,359.44 376.27,298.96 384.71,275.75" fill="none" stroke="#ffa36b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="189.88" cy="378.43" r="4" fill="#12334a" stroke="#ffa36b" stroke-width="2.5"/>
+<circle cx="264.44" cy="374.92" r="4" fill="#12334a" stroke="#ffa36b" stroke-width="2.5"/>
+<circle cx="328.44" cy="359.44" r="4" fill="#12334a" stroke="#ffa36b" stroke-width="2.5"/>
+<circle cx="376.27" cy="298.96" r="4" fill="#12334a" stroke="#ffa36b" stroke-width="2.5"/>
+<circle cx="384.71" cy="275.75" r="7" fill="#ffa36b" stroke="#ffa36b" stroke-width="2.5"/>
+<text x="313" y="522" font-size="21" fill="#ffa36b" font-weight="700" text-anchor="start">B / dock</text>
+<text x="313" y="553" font-size="18" fill="#ffffff" font-weight="400" text-anchor="start">aborted</text>
+<circle cx="109.00" cy="406.57" r="6" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="531.00" cy="195.57" r="15" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="402.00" cy="59.00" r="4" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<text x="415" y="64" font-size="16" fill="#ffffff" font-weight="400" text-anchor="start">Start</text>
+<circle cx="488.00" cy="59.00" r="7" fill="#12334a" stroke="#ffffff" stroke-width="2.5"/>
+<text x="502" y="64" font-size="16" fill="#ffffff" font-weight="400" text-anchor="start">Goal</text>
+<text x="618" y="63" font-size="16" fill="#006f66" font-weight="700" text-anchor="start">OUTCOMES   /   ALL ATTEMPTS</text>
+<text x="618" y="112" font-size="37" fill="#12334a" font-weight="700" text-anchor="start">2 of 7 succeeded</text>
+<text x="618" y="161" font-size="16" fill="#4b6475" font-weight="700" text-anchor="start">Run / goal</text>
+<text x="760" y="161" font-size="16" fill="#4b6475" font-weight="700" text-anchor="start">Outcome</text>
+<text x="967" y="161" font-size="16" fill="#4b6475" font-weight="700" text-anchor="end">Time · s</text>
+<text x="1070" y="161" font-size="16" fill="#4b6475" font-weight="700" text-anchor="end">Path · m</text>
+<text x="1168" y="161" font-size="16" fill="#4b6475" font-weight="700" text-anchor="end">Error · m</text>
+<path d="M618 171H1168" stroke="#c8d8df"/>
+<text x="618" y="198" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">A / dock</text>
+<text x="760" y="198" font-size="17" fill="#006f66" font-weight="700" text-anchor="start">succeeded</text>
+<text x="967" y="198" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">12.00</text>
+<text x="1070" y="198" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">7.95</text>
+<text x="1168" y="198" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">0.05</text>
+<path d="M618 216H1168" stroke="#c8d8df"/>
+<text x="618" y="243" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">B / dock</text>
+<text x="760" y="243" font-size="17" fill="#b43e18" font-weight="700" text-anchor="start">aborted</text>
+<text x="967" y="243" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">7.50</text>
+<text x="1070" y="243" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">4.66</text>
+<text x="1168" y="243" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">2.37</text>
+<path d="M618 261H1168" stroke="#c8d8df"/>
+<text x="618" y="288" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">C / dock</text>
+<text x="760" y="288" font-size="17" fill="#4b6475" font-weight="700" text-anchor="start">rejected</text>
+<text x="967" y="288" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">0.10</text>
+<text x="1070" y="288" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<text x="1168" y="288" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<path d="M618 306H1168" stroke="#c8d8df"/>
+<text x="618" y="333" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">D / dock</text>
+<text x="760" y="333" font-size="17" fill="#4b6475" font-weight="700" text-anchor="start">canceled</text>
+<text x="967" y="333" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">2.30</text>
+<text x="1070" y="333" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">1.21</text>
+<text x="1168" y="333" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">5.50</text>
+<path d="M618 351H1168" stroke="#c8d8df"/>
+<text x="618" y="378" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">E / dock</text>
+<text x="760" y="378" font-size="17" fill="#4b6475" font-weight="700" text-anchor="start">timed out</text>
+<text x="967" y="378" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">20.00</text>
+<text x="1070" y="378" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">1.31*</text>
+<text x="1168" y="378" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<path d="M618 396H1168" stroke="#c8d8df"/>
+<text x="618" y="423" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">F / dock</text>
+<text x="760" y="423" font-size="17" fill="#4b6475" font-weight="700" text-anchor="start">incomplete</text>
+<text x="967" y="423" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<text x="1070" y="423" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<text x="1168" y="423" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">—</text>
+<path d="M618 441H1168" stroke="#c8d8df"/>
+<text x="618" y="468" font-size="17" fill="#12334a" font-weight="700" text-anchor="start">G / dock</text>
+<text x="760" y="468" font-size="17" fill="#006f66" font-weight="700" text-anchor="start">succeeded</text>
+<text x="967" y="468" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">15.00</text>
+<text x="1070" y="468" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">7.20</text>
+<text x="1168" y="468" font-size="17" fill="#12334a" font-weight="400" text-anchor="end">0.10</text>
+<path d="M618 486H1168" stroke="#c8d8df"/>
+<text x="618" y="518" font-size="18" fill="#12334a" font-weight="700" text-anchor="start">Median time on success</text>
+<text x="1168" y="518" font-size="20" fill="#006f66" font-weight="700" text-anchor="end">13.50 s</text>
+<text x="618" y="559" font-size="16" fill="#4b6475" font-weight="400" text-anchor="start">—   unavailable      *   path through last feedback only</text>
+</svg>
