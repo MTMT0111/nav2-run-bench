@@ -1,21 +1,46 @@
 # Nav2 导航评测
 
-[English](README.md) · [原始事件](examples/synthetic.jsonl) · [测试](tests/test_nav_bench.py)
+[English](README.md) · [仿真记录与版本](examples/gazebo-runs.json) · [测试](tests/test_gazebo.py)
 
-七次手写的导航尝试中，A 和 G 成功，用时分别为 12 秒、15 秒。其余五次分别是执行中止、目标被拒、取消、超时和缺少结果。**成功率按全部七次计算，成功任务的耗时中位数为 13.5 秒。** 这些数字只用于检查评测逻辑，尚未开展仿真驾驶或实车试验。
+**Nav2 报告成功时，机器人离目标还差多远？** 在 Gazebo 的九柱地图上，TurtleBot3 Burger 对三个目标分别跑了两种到点容差。六次动作都成功。收紧容差后，每次多用 1.9 至 2.3 秒仿真时间，三次中最大的终点误差从 9.19 厘米降到 2.58 厘米。
 
-![左侧比较相同任务的两条采样轨迹，右侧列出七次尝试](examples/synthetic.svg)
+![10 厘米容差下的三次导航，圆环为目标，实心点为观测终点](examples/gazebo.svg)
+
+| 离线网格预算 | [10 厘米容差](examples/gazebo.jsonl) · 用时 / 误差 | [3 厘米容差](examples/gazebo-3cm.jsonl) · 用时 / 误差 |
+| --- | ---: | ---: |
+| 1.25 米 | 9.9 秒 / 7.73 厘米 | 11.8 秒 / 1.72 厘米 |
+| 2.30 米 | 15.8 秒 / 7.78 厘米 | 18.1 秒 / 2.58 厘米 |
+| 4.30 米 | 21.0 秒 / 9.19 厘米 | 23.3 秒 / 2.27 厘米 |
+
+预算用于在网格上选点，实际路线由 Nav2 规划。每 0.1 秒采样一次转换到地图坐标的仿真里程计，动作返回时取最近一次观测。终点观测与客户端时钟的时间戳最大相差 92 毫秒。每种组合仅跑一次，没有评估定位漂移、重复稳定性或实车表现。
+
+[收紧容差后的轨迹图](examples/gazebo-3cm.svg) · [地图和实验方法](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) · [第一组日志](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52521223461) · [第二组日志](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52522224902)
 
 ## 本地复现
 
 在仓库根目录使用 Python 3.10 以上版本，无需安装 ROS。Windows 下可用 `python` 替换 `python3`。
 
 ```bash
-python3 nav_bench.py examples/synthetic.jsonl --svg report.svg
+python3 nav_bench.py examples/gazebo.jsonl --compare-goals --svg baseline.svg
+python3 nav_bench.py examples/gazebo-3cm.jsonl --compare-goals --svg tighter.svg
 python3 -m unittest discover -s tests -v
 ```
 
 终端输出 JSON，图表要使用新文件名。正常生成报告时退出码为 0。加上 `--require-success` 后，只要有一次未成功就返回 1。输入或输出错误返回 2。
+
+## 失败和缺失怎样统计
+
+[七次手写样例](examples/synthetic.jsonl)中，A 和 G 成功，用时分别为 12 秒、15 秒。其余五次分别是执行中止、目标被拒、取消、超时和缺少结果。**成功率按全部七次计算，成功任务的耗时中位数为 13.5 秒。** 这组样例单独用于检查评测逻辑。
+
+![左侧比较相同任务的两条采样轨迹，右侧列出七次尝试](examples/synthetic.svg)
+
+## 对比多个目标
+
+```bash
+python3 nav_bench.py events.jsonl --compare-goals --svg routes.svg
+```
+
+把 `events.jsonl` 换成同一地图、同一坐标系下的记录。图中保留各次实测起点的微小差异，编号圆环标出目标，轨迹只画到最后一次实测位置。没有路径的尝试仍列入表格。`--compare-goals` 必须与 `--svg` 一起使用，JSON 结果保持不变。
 
 ## 准备自己的记录
 

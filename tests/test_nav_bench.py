@@ -148,6 +148,67 @@ def cli(*args):
 
 
 class TestCLI(unittest.TestCase):
+    def test_compare_goals_requires_svg(self):
+        run = cli(EXAMPLE, "--compare-goals")
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("requires --svg", run.stderr)
+        self.assertEqual(run.stdout, "")
+
+    def test_compare_goals_shares_scale_and_keeps_observed_endpoints(self):
+        # The first two paths move one metre along different axes. The third is a
+        # feedback-only prefix. Requested goals must not be appended to any path.
+        events = []
+        for index, (name, target, sample) in enumerate([
+                ("1.25m", [1.25, 0], [1, 0]), ("2.30m", [0, 2.3], [0, 1]),
+                ("4.30m", [4.3, 0], [2, 1])]):
+            goal = dict(GOAL, target=target, start=[.01 if index == 2 else 0, 0])
+            rows = [goal, ACK, dict(POSE, position=sample)]
+            if index != 2:
+                rows.append(record("result", 3_000_000_000, status="succeeded"))
+            events.extend(dict(e, run_id=name, goal_id=f"{index:032x}") for e in rows)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "events.jsonl"
+            chart = path.with_suffix(".svg")
+            path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+            run = cli(path, "--compare-goals", "--svg", chart, "--require-success")
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertEqual(json.loads(run.stdout), evaluate(events))
+            tree = ElementTree.parse(chart)
+            paths = tree.findall(".//{*}polyline")
+            self.assertEqual(len(paths), 3)
+            self.assertEqual(len({p.get("stroke") for p in paths}), 3)
+            points = [[tuple(map(float, p.split(","))) for p in line.get("points").split()]
+                      for line in paths]
+            self.assertEqual([len(path) for path in points], [2, 2, 2])
+            dx = points[0][1][0] - points[0][0][0]
+            dy = points[1][0][1] - points[1][1][1]
+            self.assertGreater(dx, 0)
+            self.assertAlmostEqual(dx, dy, delta=.02)
+            self.assertAlmostEqual(points[2][0][0] - points[0][0][0], dx * .01, delta=.02)
+            labels = [node.text for node in tree.findall(".//{*}text")]
+            for expected in ("1.25m", "2.30m", "4.30m", "incomplete", "2 of 3 succeeded", "—"):
+                self.assertIn(expected, labels)
+
+    def test_compare_goals_does_not_draw_rejected_or_missing_attempts(self):
+        report = evaluate(read_events(EXAMPLE))
+        svg = ElementTree.fromstring(render(report, compare_goals=True))
+        self.assertEqual(len(svg.findall(".//{*}polyline")), 5)
+        self.assertIn("rejected", list(svg.itertext()))
+        self.assertIn("incomplete", list(svg.itertext()))
+
+    def test_compare_goals_rejects_mixed_maps_or_frames_before_writing(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "mixed.jsonl"
+            chart = path.with_suffix(".svg")
+            for field in ("map_id", "frame"):
+                events = [GOAL, dict(GOAL, goal_id="other", **{field: "other"})]
+                path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+                run = cli(path, "--svg", chart, "--compare-goals")
+                self.assertEqual(run.returncode, 2)
+                self.assertIn("one map_id and frame", run.stderr)
+                self.assertFalse(chart.exists())
+                self.assertEqual(run.stdout, "")
+
     def test_overflowing_plot_span_has_no_partial_output(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "wide.jsonl"

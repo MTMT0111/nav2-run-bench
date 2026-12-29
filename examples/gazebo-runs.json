@@ -1,0 +1,178 @@
+{
+  "source": "https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot",
+  "adapter_commit": "d38695f3d4abd4009047b7ff834bc1b6c9847440",
+  "packages": {
+    "gazebo": "11.10.2+dfsg-1",
+    "ros-humble-dwb-core": "1.1.20-1jammy.20261110.115648",
+    "ros-humble-gazebo-plugins": "3.9.0-1jammy.20261110.103613",
+    "ros-humble-nav2-bringup": "1.1.20-1jammy.20261123.224650",
+    "ros-humble-nav2-controller": "1.1.20-1jammy.20261110.121111",
+    "ros-humble-nav2-navfn-planner": "1.1.20-1jammy.20261110.121453",
+    "ros-humble-rmw-cyclonedds-cpp": "1.3.6-1jammy.20261105.210505",
+    "ros-humble-turtlebot3-gazebo": "2.3.8-1jammy.20261110.114008"
+  },
+  "experiments": [
+    {
+      "events": "gazebo.jsonl",
+      "xy_tolerance_m": 0.1,
+      "actions_run": 52521223461,
+      "turtlebot_commit": "0a5572a09d95d8152b59adcd522de5891469e930",
+      "sha256": "44b0b08160003abe6ccb932b3fa28e19963bf44b29949cb11cf57cdc8980af56",
+      "trials": [
+        {
+          "goal_id": "83ed50c272794f1ebaa9af2a1acb73da",
+          "cell": [
+            32,
+            32
+          ],
+          "visible": 9,
+          "status": "succeeded",
+          "duration_s": 9.9,
+          "result_position": [
+            0.33351927877179977,
+            -0.8307676482159045
+          ],
+          "odom_stamp_ns": 15334000000,
+          "start_counts": {
+            "odom": 158,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 451,
+            "scan": 76
+          },
+          "feedback_messages": 996
+        },
+        {
+          "goal_id": "3f9951e486834dabb54c843435cec581",
+          "cell": [
+            32,
+            89
+          ],
+          "visible": 14,
+          "status": "succeeded",
+          "duration_s": 15.8,
+          "result_position": [
+            0.3404446721334582,
+            1.8685596205305328
+          ],
+          "odom_stamp_ns": 21148000000,
+          "start_counts": {
+            "odom": 155,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 622,
+            "scan": 105
+          },
+          "feedback_messages": 1586
+        },
+        {
+          "goal_id": "3d9f9d817c8a4bc7b5359fe6c015a016",
+          "cell": [
+            79,
+            18
+          ],
+          "visible": 17,
+          "status": "succeeded",
+          "duration_s": 21.0,
+          "result_position": [
+            2.6265570551933934,
+            -1.5570689824862018
+          ],
+          "odom_stamp_ns": 26486000000,
+          "start_counts": {
+            "odom": 158,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 779,
+            "scan": 132
+          },
+          "feedback_messages": 2110
+        }
+      ]
+    },
+    {
+      "events": "gazebo-3cm.jsonl",
+      "xy_tolerance_m": 0.03,
+      "actions_run": 52522224902,
+      "turtlebot_commit": "da27b7b4635c5c5a02657534a44f8466f6d5d945",
+      "sha256": "c93d839dd76173d2dad1b5c6d455e353a6de6cec754e78ba2bd3ffadda39c5df",
+      "trials": [
+        {
+          "goal_id": "0cafcfd920134e65bf275afbaae92b75",
+          "cell": [
+            32,
+            32
+          ],
+          "visible": 9,
+          "status": "succeeded",
+          "duration_s": 11.8,
+          "result_position": [
+            0.34825565882624376,
+            -0.8892121855482364
+          ],
+          "odom_stamp_ns": 16592000000,
+          "start_counts": {
+            "odom": 138,
+            "scan": 23
+          },
+          "end_counts": {
+            "odom": 488,
+            "scan": 82
+          },
+          "feedback_messages": 1191
+        },
+        {
+          "goal_id": "2a771f3190344cdeb8e16d8a773d16b5",
+          "cell": [
+            32,
+            89
+          ],
+          "visible": 14,
+          "status": "succeeded",
+          "duration_s": 18.1,
+          "result_position": [
+            0.3540948491031788,
+            1.919169651774772
+          ],
+          "odom_stamp_ns": 23868000000,
+          "start_counts": {
+            "odom": 167,
+            "scan": 28
+          },
+          "end_counts": {
+            "odom": 702,
+            "scan": 119
+          },
+          "feedback_messages": 1821
+        },
+        {
+          "goal_id": "b24f5258494b45eeb694751a023477bd",
+          "cell": [
+            79,
+            18
+          ],
+          "visible": 17,
+          "status": "succeeded",
+          "duration_s": 23.3,
+          "result_position": [
+            2.684536754252946,
+            -1.5952423206319253
+          ],
+          "odom_stamp_ns": 29036000000,
+          "start_counts": {
+            "odom": 167,
+            "scan": 28
+          },
+          "end_counts": {
+            "odom": 854,
+            "scan": 145
+          },
+          "feedback_messages": 2336
+        }
+      ]
+    }
+  ]
+}

@@ -160,15 +160,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("events", type=Path, help="JSONL event log")
     parser.add_argument("--svg", type=Path, help="create an SVG report at a new path")
+    parser.add_argument("--compare-goals", action="store_true",
+                        help="plot all targets on a single map and frame (requires --svg)")
     parser.add_argument("--require-success", action="store_true",
                         help="exit 1 after reporting if any attempt did not succeed")
     args = parser.parse_args()
+    if args.compare_goals and args.svg is None:
+        parser.error("--compare-goals requires --svg")
     try:
         report = evaluate(read_events(args.events))
         output = json.dumps(report, indent=2, allow_nan=False)
         if args.svg:
             from run_plot import render
-            svg = render(report)
+            svg = render(report, compare_goals=args.compare_goals)
             with args.svg.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(svg)
     except (OSError, ValueError, OverflowError) as exc:

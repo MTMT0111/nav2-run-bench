@@ -1,23 +1,54 @@
 # Nav2 Run Bench
 
-[![Navigation reports](https://github.com/MTMT0111/nav2-run-bench/actions/workflows/check.yml/badge.svg)](https://github.com/MTMT0111/nav2-run-bench/actions/workflows/check.yml) · [中文指南](README.zh-CN.md) · [Example events](examples/synthetic.jsonl) · [Humble adapter](nav2_events.py)
+[![Navigation reports](https://github.com/MTMT0111/nav2-run-bench/actions/workflows/check.yml/badge.svg)](https://github.com/MTMT0111/nav2-run-bench/actions/workflows/check.yml) · [中文指南](README.zh-CN.md) · [Gazebo captures](examples/gazebo-runs.json) · [Humble adapter](nav2_events.py)
 
-**How many attempts reached a recorded success?** This offline evaluator groups navigation events by run and goal. Rejections, cancellations, explicit timeouts, aborts and missing results all stay in the denominator.
+**How close did the robot get when Nav2 reported success?** Replay action events and measured positions offline. See each attempt, the route the robot took and the distance from its final measurement to the requested goal.
+
+![Three Gazebo trajectories at 10 cm XY tolerance, with terminal errors between 7.73 and 9.19 cm](examples/gazebo.svg)
+
+A TurtleBot3 Burger drove to three goals in Gazebo, once per XY tolerance. All six actions returned success. With the tighter setting, each trip took **1.9–2.3 s longer** in simulation. The largest observed endpoint error fell from **9.19 to 2.58 cm**.
+
+| Grid budget | 10 cm · time / error | 3 cm · time / error |
+| --- | ---: | ---: |
+| 1.25 m | 9.9 s / 7.73 cm | 11.8 s / 1.72 cm |
+| 2.30 m | 15.8 s / 7.78 cm | 18.1 s / 2.58 cm |
+| 4.30 m | 21.0 s / 9.19 cm | 23.3 s / 2.27 cm |
+
+The budget selects the goal on a four-neighbor grid. Nav2 chooses its own path. Positions come from the latest world-referenced Gazebo odometry, translated into the map frame and sampled at 10 Hz. Simulation clock ticks and the final odometry stamps differ by up to 92 ms. The three goals have one observation each per setting. This small comparison leaves repeatability, localization drift and hardware performance open.
+
+[10 cm events](examples/gazebo.jsonl) · [3 cm events](examples/gazebo-3cm.jsonl) · [3 cm plot](examples/gazebo-3cm.svg) · [Map and protocol](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo) · [10 cm run](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52521223461) · [3 cm run](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52522224902)
+
+## Replay locally
+
+Run from the repository root with Python 3.10+ and the standard library.
+
+```bash
+python3 nav_bench.py examples/gazebo.jsonl --compare-goals --svg baseline.svg
+python3 nav_bench.py examples/gazebo-3cm.jsonl --compare-goals --svg tighter.svg
+python3 -m unittest discover -s tests -v
+```
+
+JSON goes to stdout. Use a fresh SVG filename. A valid report exits 0. Add `--require-success` to exit 1 if any attempt falls short. Input or output errors exit 2.
+
+## What counts as an attempt?
+
+Rejections, cancellations, explicit timeouts, aborts and missing results all stay in the denominator.
 
 ![Two sampled paths on a synthetic map. Attempt A succeeded, B aborted. Two of seven attempts succeeded.](examples/synthetic.svg)
 
 These seven attempts are hand-written examples. A and G take 12 and 15 seconds, giving a successful median of **13.5 s**. E has feedback but no end pose. F has only a goal. The chart compares A with B on the same task. No robot or simulator produced these numbers.
 
-## Try the example
-
-Run from the repository root with Python 3.10+ and the standard library.
-
 ```bash
 python3 nav_bench.py examples/synthetic.jsonl --svg report.svg
-python3 -m unittest discover -s tests -v
 ```
 
-JSON goes to stdout. Use a fresh SVG filename. A valid report exits 0. Add `--require-success` to exit 1 if any attempt falls short. Input or output errors exit 2.
+### Compare several targets
+
+```bash
+python3 nav_bench.py events.jsonl --compare-goals --svg routes.svg
+```
+
+Use your own log from one map and coordinate frame. The plot keeps each measured start, even when starts differ slightly. Numbered rings locate requested targets. Each line ends at the last observed position. Attempts without a path remain in the table. This option requires `--svg` and leaves the JSON unchanged.
 
 ## Log an attempt
 
@@ -42,7 +73,7 @@ Rejection skips acceptance. A client deadline can expire before or after accepta
 ## Read the metrics
 
 - **Outcome** comes from the recorded lifecycle, independent of distance. Time spans dispatch to result.
-- **Sampled path** sums distances between recorded positions, starting with the measured start. Sparse samples can miss turns. An asterisk marks a prefix ending at feedback. The plot overlays up to two traces with matching map, frame, start and target.
+- **Sampled path** sums distances between recorded positions, starting with the measured start. Sparse samples can miss turns. An asterisk marks a prefix ending at feedback. The default plot overlays up to two traces with matching map, frame, start and target.
 - **Final error** uses only an explicit terminal measurement. Missing metrics are `null`. Successful-only summaries give a separate sample count, median and nearest-rank p95 for each metric. Path summaries require a terminal measurement.
 
 ## Connect an existing ROS 2 Humble client
@@ -66,4 +97,4 @@ source /opt/ros/humble/setup.bash
 PYTHONPATH="$PWD:$PYTHONPATH" python3 tests/ros_nav2_smoke.py
 ```
 
-The check serializes generated action messages. Gazebo and hardware trials remain open.
+This check serializes generated action messages. The [Gazebo client](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/experiments/gazebo/trial.py) shows how to collect separate odometry samples and action results during a live simulation.
