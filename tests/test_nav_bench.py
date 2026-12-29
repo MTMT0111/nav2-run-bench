@@ -148,6 +148,18 @@ def cli(*args):
 
 
 class TestCLI(unittest.TestCase):
+    def test_overflowing_plot_span_has_no_partial_output(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "wide.jsonl"
+            out = path.with_suffix(".svg")
+            events = [dict(GOAL, start=[-1e308, 0], target=[1e308, 0]), ACK,
+                      dict(POSE, position=[-1e308, 0])]
+            path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+            result = cli(path, "--svg", out)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("coordinate span", result.stderr)
+            self.assertFalse(out.exists())
+
     def test_default_report_and_optional_gate(self):
         run = cli(EXAMPLE)
         self.assertEqual(run.returncode, 0, run.stderr)

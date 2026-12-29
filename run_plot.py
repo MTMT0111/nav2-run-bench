@@ -1,6 +1,6 @@
 """Produce a deterministic trace comparison and a row for every attempt."""
 
-from math import ceil, floor, log10
+from math import ceil, floor, isfinite, log10
 from xml.sax.saxutils import escape
 
 INK, MUTED = "#12334a", "#4b6475"
@@ -60,6 +60,8 @@ def render(report):
         points = [p for r in selected for p in r["trace"]] + [selected[0]["target"]]
         xs, ys = zip(*points)
         span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
+        if not isfinite(span_x) or not isfinite(span_y):
+            raise ValueError("coordinate span exceeds plotting range")
         scale = 1 / max(span_x / 422, span_y / 260, 0.000001)
         mx, my = min(xs) + span_x / 2, min(ys) + span_y / 2
 
