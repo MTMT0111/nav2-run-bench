@@ -2,7 +2,9 @@
 
 [English](README.md) · [仿真记录与版本](examples/gazebo-runs.json) · [测试](tests/test_gazebo.py)
 
-**Nav2 报告成功时，机器人离目标还差多远？** 在 Gazebo 的九柱地图上，TurtleBot3 Burger 对三个目标分别跑了两种到点容差。六次动作都成功。收紧容差后，每次多用 1.9 至 2.3 秒仿真时间，三次中最大的终点误差从 9.19 厘米降到 2.58 厘米。
+**Nav2 报告成功时，机器人离目标还差多远？** 在 Gazebo 的九柱地图上，TurtleBot3 Burger 对三个目标分别跑了两种到点容差，每种组合重复两次。12 次动作都成功。收紧容差后，六组配对中的终点误差都下降了，每次多用 1.9 至 2.6 秒仿真时间。
+
+## 首批结果
 
 ![10 厘米容差下的三次导航，圆环为目标，实心点为观测终点](examples/gazebo.svg)
 
@@ -12,9 +14,19 @@
 | 2.30 米 | 15.8 秒 / 7.78 厘米 | 18.1 秒 / 2.58 厘米 |
 | 4.30 米 | 21.0 秒 / 9.19 厘米 | 23.3 秒 / 2.27 厘米 |
 
-预算用于在网格上选点，实际路线由 Nav2 规划。每 0.1 秒采样一次转换到地图坐标的仿真里程计，动作返回时取最近一次观测。终点观测与客户端时钟的时间戳最大相差 92 毫秒。每种组合仅跑一次，没有评估定位漂移、重复稳定性或实车表现。
+预算用于在网格上选点，实际路线由 Nav2 规划。每 0.1 秒采样一次转换到地图坐标的仿真里程计，动作返回时取最近一次观测。终点观测与客户端时钟的时间戳最大相差 92 毫秒。
 
 [收紧容差后的轨迹图](examples/gazebo-3cm.svg) · [地图和实验方法](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) · [第一组日志](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52521223461) · [第二组日志](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52522224902)
+
+## 主分支复跑
+
+| 离线网格预算 | [10 厘米容差](examples/repeat-10cm.jsonl) · 用时 / 误差 | [3 厘米容差](examples/repeat-3cm.jsonl) · 用时 / 误差 |
+| --- | ---: | ---: |
+| 1.25 米 | 9.9 秒 / 7.69 厘米 | 11.9 秒 / 1.55 厘米 |
+| 2.30 米 | 15.7 秒 / 8.31 厘米 | 18.3 秒 / 2.61 厘米 |
+| 4.30 米 | 21.3 秒 / 9.37 厘米 | 23.4 秒 / 2.26 厘米 |
+
+[10 厘米复跑](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52543171527)和[3 厘米复跑](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52543179328)的六个终点都落在与首批对应的网格内。每种组合只有两次观测，不能推断整体成功率，也没有评估定位漂移或实车表现。
 
 ## 本地复现
 

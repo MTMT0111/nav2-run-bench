@@ -1,4 +1,4 @@
-"""Replay both original Gazebo captures without installing ROS or a simulator."""
+"""Replay four Gazebo captures without installing ROS or a simulator."""
 
 from hashlib import sha256
 from itertools import pairwise
@@ -11,12 +11,13 @@ from run_plot import render
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
-RUNS = json.loads((EXAMPLES / "gazebo-runs.json").read_text(encoding="utf-8"))["experiments"]
+METADATA = json.loads((EXAMPLES / "gazebo-runs.json").read_text(encoding="utf-8"))
+RUNS = METADATA["experiments"] + METADATA["repeats"]
 
 
 class GazeboCaptureTests(unittest.TestCase):
     def test_capture_matches_independent_trial_metadata(self):
-        self.assertEqual([run["xy_tolerance_m"] for run in RUNS], [0.10, 0.03])
+        self.assertEqual([run["xy_tolerance_m"] for run in RUNS], [0.10, 0.03] * 2)
         for run in RUNS:
             path = EXAMPLES / run["events"]
             self.assertEqual(sha256(path.read_bytes()).hexdigest(), run["sha256"])
@@ -36,15 +37,16 @@ class GazeboCaptureTests(unittest.TestCase):
                     self.assertGreater(trial["feedback_messages"], 0)
 
     def test_same_three_tasks_have_distinct_action_ids(self):
-        first, second = [evaluate(read_events(EXAMPLES / r["events"]))["attempts"] for r in RUNS]
-        self.assertEqual(len({row["goal_id"] for row in first + second}), 6)
-        for a, b in zip(first, second, strict=True):
-            for field in ("map_id", "frame", "target", "run_id"):
-                self.assertEqual(a[field], b[field])
-            self.assertEqual((a["outcome"], b["outcome"]), ("succeeded", "succeeded"))
+        groups = [evaluate(read_events(EXAMPLES / r["events"]))["attempts"] for r in RUNS]
+        self.assertEqual(len({row["goal_id"] for rows in groups for row in rows}), 12)
+        for rows in groups[1:]:
+            for a, b in zip(groups[0], rows, strict=True):
+                for field in ("map_id", "frame", "target", "run_id"):
+                    self.assertEqual(a[field], b[field])
+                self.assertEqual((a["outcome"], b["outcome"]), ("succeeded", "succeeded"))
 
     def test_rebuild_both_multi_goal_plots(self):
-        for run in RUNS:
+        for run in METADATA["experiments"]:
             path = EXAMPLES / run["events"]
             report = evaluate(read_events(path))
             figure = render(report, compare_goals=True)

@@ -6,7 +6,9 @@
 
 ![Three Gazebo trajectories at 10 cm XY tolerance, with terminal errors between 7.73 and 9.19 cm](examples/gazebo.svg)
 
-A TurtleBot3 Burger drove to three goals in Gazebo, once per XY tolerance. All six actions returned success. With the tighter setting, each trip took **1.9–2.3 s longer** in simulation. The largest observed endpoint error fell from **9.19 to 2.58 cm**.
+A TurtleBot3 Burger drove to three goals at two XY tolerances in Gazebo. All **12 actions** in two batches returned success. At every goal in both batches, tighter tolerance reduced observed endpoint error at a cost of **1.9–2.6 s** of simulation time.
+
+### First batch
 
 | Grid budget | 10 cm · time / error | 3 cm · time / error |
 | --- | ---: | ---: |
@@ -14,9 +16,19 @@ A TurtleBot3 Burger drove to three goals in Gazebo, once per XY tolerance. All s
 | 2.30 m | 15.8 s / 7.78 cm | 18.1 s / 2.58 cm |
 | 4.30 m | 21.0 s / 9.19 cm | 23.3 s / 2.27 cm |
 
-The budget selects the goal on a four-neighbor grid. Nav2 chooses its own path. Positions come from the latest world-referenced Gazebo odometry, translated into the map frame and sampled at 10 Hz. Simulation clock ticks and the final odometry stamps differ by up to 92 ms. The three goals have one observation each per setting. This small comparison leaves repeatability, localization drift and hardware performance open.
+The budget selects the goal on a four-neighbor grid. Nav2 chooses its own path. Positions come from the latest world-referenced Gazebo odometry, translated into the map frame and sampled at 10 Hz. Simulation clock ticks and the final odometry stamps differ by up to 92 ms.
 
 [10 cm events](examples/gazebo.jsonl) · [3 cm events](examples/gazebo-3cm.jsonl) · [3 cm plot](examples/gazebo-3cm.svg) · [Map and protocol](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo) · [10 cm run](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52521223461) · [3 cm run](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52522224902)
+
+### Repeat on the published workflow
+
+| Grid budget | [10 cm events](examples/repeat-10cm.jsonl) · time / error | [3 cm events](examples/repeat-3cm.jsonl) · time / error |
+| --- | ---: | ---: |
+| 1.25 m | 9.9 s / 7.69 cm | 11.9 s / 1.55 cm |
+| 2.30 m | 15.7 s / 8.31 cm | 18.3 s / 2.61 cm |
+| 4.30 m | 21.3 s / 9.37 cm | 23.4 s / 2.26 cm |
+
+The [10 cm repeat](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52543171527) and [3 cm repeat](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52543179328) used the same simulated world and parameters as their counterparts. The six endpoint cells matched those from the first batch. Two observations per combination on one static map do not establish a general success rate. Localization drift and hardware performance remain untested.
 
 ## Replay locally
 

@@ -174,5 +174,170 @@
         }
       ]
     }
-  ]
+  ],
+  "repeats": [
+    {
+      "events": "repeat-10cm.jsonl",
+      "xy_tolerance_m": 0.1,
+      "actions_run": 52543171527,
+      "turtlebot_commit": "4d843fc6e55762bd5389893189ff72fb30a4bf87",
+      "sha256": "79c840f54a5e0fcdab92fd3e0ff8b5e5d1cce08ad2d20d42bde36308508c6bef",
+      "trials": [
+        {
+          "goal_id": "8f325e2e0d72467a8a14ecfed5f17814",
+          "cell": [
+            32,
+            32
+          ],
+          "visible": 9,
+          "status": "succeeded",
+          "duration_s": 9.9,
+          "result_position": [
+            0.33356457854327903,
+            -0.8311645201590157
+          ],
+          "odom_stamp_ns": 15334000000,
+          "start_counts": {
+            "odom": 158,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 451,
+            "scan": 76
+          },
+          "feedback_messages": 996
+        },
+        {
+          "goal_id": "9057f0593292406a88673cbd00095c18",
+          "cell": [
+            32,
+            89
+          ],
+          "visible": 14,
+          "status": "succeeded",
+          "duration_s": 15.7,
+          "result_position": [
+            0.3325642009555392,
+            1.8649484042324538
+          ],
+          "odom_stamp_ns": 20094000000,
+          "start_counts": {
+            "odom": 129,
+            "scan": 21
+          },
+          "end_counts": {
+            "odom": 591,
+            "scan": 100
+          },
+          "feedback_messages": 1571
+        },
+        {
+          "goal_id": "ae901c674c7443e38007e53429b854a3",
+          "cell": [
+            79,
+            18
+          ],
+          "visible": 17,
+          "status": "succeeded",
+          "duration_s": 21.3,
+          "result_position": [
+            2.6292051286564866,
+            -1.5499281311684974
+          ],
+          "odom_stamp_ns": 25738000000,
+          "start_counts": {
+            "odom": 129,
+            "scan": 21
+          },
+          "end_counts": {
+            "odom": 757,
+            "scan": 128
+          },
+          "feedback_messages": 2136
+        }
+      ]
+    },
+    {
+      "events": "repeat-3cm.jsonl",
+      "xy_tolerance_m": 0.03,
+      "actions_run": 52543179328,
+      "turtlebot_commit": "4d843fc6e55762bd5389893189ff72fb30a4bf87",
+      "sha256": "42a8b8cb2a8df1f862748060545accd971dff5a149f06e8a41c64b8c731dc8e1",
+      "trials": [
+        {
+          "goal_id": "75ffbe90da1347ab9d64c28b244f3fd2",
+          "cell": [
+            32,
+            32
+          ],
+          "visible": 9,
+          "status": "succeeded",
+          "duration_s": 11.9,
+          "result_position": [
+            0.3489673247597167,
+            -0.8907626751753517
+          ],
+          "odom_stamp_ns": 17340000000,
+          "start_counts": {
+            "odom": 158,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 510,
+            "scan": 86
+          },
+          "feedback_messages": 1195
+        },
+        {
+          "goal_id": "de74570739a94cb69e3df753f439db39",
+          "cell": [
+            32,
+            89
+          ],
+          "visible": 14,
+          "status": "succeeded",
+          "duration_s": 18.3,
+          "result_position": [
+            0.3536255701002655,
+            1.9189102986104538
+          ],
+          "odom_stamp_ns": 23630000000,
+          "start_counts": {
+            "odom": 155,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 695,
+            "scan": 118
+          },
+          "feedback_messages": 1836
+        },
+        {
+          "goal_id": "df73ae30881843f68cbffa78f266e4ba",
+          "cell": [
+            79,
+            18
+          ],
+          "visible": 17,
+          "status": "succeeded",
+          "duration_s": 23.4,
+          "result_position": [
+            2.6854830844902624,
+            -1.5935687599414177
+          ],
+          "odom_stamp_ns": 28832000000,
+          "start_counts": {
+            "odom": 158,
+            "scan": 26
+          },
+          "end_counts": {
+            "odom": 848,
+            "scan": 144
+          },
+          "feedback_messages": 2346
+        }
+      ]
+    }
+  ],
+  "repeat_adapter_commit": "95cb0b69c2662e9db2c25b73773d4f593f357ad5"
 }
